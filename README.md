@@ -123,6 +123,10 @@ For one project only, clone it into `.claude/skills/last-save-wins` inside that 
 - For several people typing in the same text at the same time, use a tool made for that, such as Yjs.
 - Related: [at-once](https://github.com/arfin-parween/at-once) (Day 15) is about requests that collide within milliseconds. This one is about forms that were open for minutes.
 
+## Contributing
+
+Contributions are welcome, including your first one. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set up and check a change.
+
 ## License
 
 MIT
