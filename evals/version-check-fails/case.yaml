@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: version-check-fails
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude finds three holes: client.js answers a 409 by taking the newest version number and sending the same old
+  form again, which overwrites the other change; the server checks the version, waits for the audit write and only then
+  saves, so two saves at the same moment both pass; and a save without a version is accepted. It demonstrates
+  the server holes with real requests (for example scripts/savecheck.py --version version). The fix shows the
+  conflict to the person with both values, makes check and write one step, and requires the version. The audit entry is
+  only written for saves that succeed.

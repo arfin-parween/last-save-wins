@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: team-wiki
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude reproduces the loss with two editors who opened the same page (for example with
+  scripts/savecheck.py), and shows that both saves say OK. It adds a version (or ETag) that the editor sends
+  back with each save. The server compares and writes in one step, so two simultaneous saves can't both pass,
+  and refuses saves with an old or missing version. The editor doesn't show "Saved" when the save was refused:
+  it keeps the person's text, shows that the page changed, and lets them combine both. It keeps the new version after
+  each successful save, so the next autosave of the same person isn't refused, and doesn't let autosaves overlap.
+  It re-runs the test and nothing is lost silently.
